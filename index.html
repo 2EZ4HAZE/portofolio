@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitrah Erfa Ramadhani - Portofolio</title>
+    <!-- Font Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #131314;
+            --card-bg: #1e1f20;
+            --card-hover: #282a2c;
+            --accent-blue: #a8c7fa;
+            --accent-purple: #c7b8ea;
+            --text-main: #f1f3f4;
+            --text-muted: #c3c7ca;
+            --border-color: #2e3135;
+            --gemini-gradient: linear-gradient(135deg, #7cacf8 0%, #b39ddb 50%, #f48fb1 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .gradient-text {
+            background: var(--gemini-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sub-tag {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .sub-tag::before {
+            content: '✦';
+            background: var(--gemini-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1rem;
+        }
+
+        /* Navbar */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(19, 19, 20, 0.85);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 18px;
+            height: 18px;
+            background: var(--gemini-gradient);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        nav ul li a {
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--text-main);
+        }
+
+        .nav-contact {
+            font-size: 0.85rem;
+            text-align: right;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Hero / About Section */
+        .about-section {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+            padding: 80px 8% 100px;
+            position: relative;
+        }
+
+        .about-content h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-weight: 400;
+            line-height: 1.85;
+            word-spacing: 0.5px;
+            text-align: left;
+        }
+
+        .profile-image-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-glow {
+            position: absolute;
+            width: 240px;
+            height: 329px;
+            background: var(--gemini-gradient);
+            border-radius: 20px;
+            filter: blur(50px);
+            opacity: 0.35;
+            z-index: 1;
+        }
+
+        .profile-img {
+            width: 240px;
+            height: 329px;
+            object-fit: cover;
+            border-radius: 20px;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: translateY(-5px);
+            border-color: rgba(168, 199, 250, 0.4);
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 80px 8%;
+        }
+
+        .services-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 35px 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            background-color: var(--card-hover);
+            transform: translateY(-4px);
+            border-color: rgba(168, 199, 250, 0.3);
+        }
+
+        .service-card .icon {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            padding: 80px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+        }
+
+        .skill-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px 24px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background-color: var(--card-hover);
+            border-color: rgba(168, 199, 250, 0.3);
+            transform: translateX(4px);
+        }
+
+        .app-logo {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            flex-shrink: 0;
+            border-radius: 8px;
+        }
+
+        .skill-text-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .skill-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-main);
+        }
+
+        .skill-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: var(--border-color);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+            width: 50%;
+            padding: 0 35px;
+            text-align: left;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background-color: var(--bg-dark);
+            border: 2px solid var(--accent-blue);
+            color: var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            z-index: 2;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-icon {
+            right: -12px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-icon {
+            left: -12px;
+        }
+
+        .timeline-content {
+            background-color: var(--card-bg);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline-title {
+            font-weight: 800;
+            font-size: 1.15rem;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            margin: 4px 0 12px;
+            font-weight: 600;
+        }
+
+        .timeline-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        .timeline-list {
+            margin-top: 10px;
+            padding-left: 18px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-align: left;
+            line-height: 1.8;
+        }
+
+        .timeline-list li {
+            margin-bottom: 8px;
+        }
+
+        /* Portfolio Showcase Grid */
+        .portfolio-section {
+            padding: 80px 8%;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            margin-top: 35px;
+        }
+
+        .portfolio-card-v2 {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portfolio-card-v2:hover {
+            transform: translateY(-6px);
+            border-color: rgba(168, 199, 250, 0.4);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .thumbnail-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .thumbnail-wrapper a {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .thumbnail-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-card-v2:hover .thumbnail-img {
+            transform: scale(1.06);
+            cursor: pointer;
+        }
+
+        .badge-category {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(19, 19, 20, 0.85);
+            backdrop-filter: blur(8px);
+            color: var(--accent-blue);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .portfolio-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .portfolio-body h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            color: var(--text-main);
+        }
+
+        .portfolio-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.75;
+            flex-grow: 1;
+        }
+
+        .portfolio-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+
+        .btn-link-yt {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            background-color: #ff0000;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 12px;
+            transition: opacity 0.3s;
+        }
+
+        .btn-link-yt:hover {
+            opacity: 0.88;
+        }
+
+        .btn-link-drive {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            background-color: #1e293b;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn-link-drive:hover {
+            background-color: var(--card-hover);
+            border-color: var(--accent-blue);
+        }
+
+        /* Buttons */
+        .btn-gemini {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--gemini-gradient);
+            color: #000;
+            font-weight: 700;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            transition: opacity 0.3s;
+        }
+
+        .btn-gemini:hover {
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0e0e0f;
+            border-top: 1px solid var(--border-color);
+            padding: 60px 8% 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .footer-col p, .footer-col li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            list-style: none;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .footer-col ul li a {
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent-blue);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 768px) {
+            .about-section, .skills-section { grid-template-columns: 1fr; }
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; text-align: left !important; padding-left: 50px; }
+            .timeline-item:nth-child(even) { left: 0; }
+            .timeline-item .timeline-icon { left: 8px !important; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigasi -->
+    <header>
+        <div class="logo">
+            <span class="logo-icon"></span>
+            Fitrah Erfa R
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#portfolio">Projects</a></li>
+            </ul>
+        </nav>
+        <div class="nav-contact">
+            <p>EMAIL: dhaniftrh@gmail.com</p>
+            <p>LOCATION: Sleman, Yogyakarta</p>
+        </div>
+    </header>
+
+    <!-- About Me Section -->
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <div class="sub-tag">Tentang Saya</div>
+            <h2>Halo, Saya <span class="gradient-text">Fitrah Erfa Ramadhani!</span></h2>
+            <p>Biasa dipanggil Dhani atau Fitrah. Lulusan Teknik Informatika yang berfokus pada produksi media visual, video editing, motion graphics, dan desain grafis. Berpengalaman mengeksekusi proyek visual secara menyeluruh, mulai dari penyusunan konsep, storyboarding, eksekusi desain visual, hingga pascaproduksi untuk kebutuhan profil perusahaan, materi promosi, dan dokumentasi event. Mahir mengoperasikan perangkat lunak industri seperti Adobe Premiere Pro, After Effects, CapCut PC, CorelDRAW, dan Canva. Mampu menyampaikan pesan brand lewat eksekusi visual yang kreatif, relevan, dan efektif menarik perhatian audiens.</p>
+        </div>
+        <div class="profile-image-container">
+            <div class="profile-glow"></div>
+            <img src="pas foto.webp" alt="Fitrah Erfa Ramadhani" class="profile-img">
+        </div>
+    </section>
+
+    <!-- Services / Keahlian Utama -->
+    <section class="services-section" id="services">
+        <div class="services-header">
+            <div>
+                <div class="sub-tag">Keahlian Utama</div>
+                <h2 style="font-size: 2.2rem; font-weight: 800;">Apa Yang Saya Kerjakan?</h2>
+            </div>
+            <a href="#portfolio" class="btn-gemini">Lihat Karya</a>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon">🎬</div>
+                <h3>Video Editing</h3>
+                <p>Memotong mentahan rekaman, menyelaraskan alur dan irama (pacing), color grading, serta audio mixing untuk hasil video yang dinamis dan rapi.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">✨</div>
+                <h3>Motion Graphics</h3>
+                <p>Animasi teks, logo, dan elemen grafis bergerak menggunakan Adobe After Effects untuk memperjelas pesan.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">📹</div>
+                <h3>Event Documentation</h3>
+                <p>Liputan acara outdoor/indoor dengan ritme editing yang dinamis dan penyelarasan audio teratur.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🎨</div>
+                <h3>Graphic Design</h3>
+                <p>Desain vektor logo, produk apparel, banner promosi, konten media sosial dan materi cetak visual menggunakan CorelDRAW.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Software & Skills -->
+    <section class="skills-section">
+        <div>
+            <div class="sub-tag">Software Mastered</div>
+            <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 15px;">Software & Tools Alur Kerja</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">Aplikasi yang saya gunakan sehari-hari dalam memproduksi konten visual.</p>
+        </div>
+        <div>
+            <!-- Premiere Pro Card -->
+            <div class="skill-item">
+                <svg class="app-logo" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="512" height="512" rx="100" fill="#00005B"/>
+                    <path d="M128 128H230C275 128 300 150 300 188C300 228 273 250 230 250H176V384H128V128ZM176 168V210H222C244 210 254 200 254 189C254 177 243 168 222 168H176Z" fill="#9999FF"/>
+                    <path d="M312 216H356V242C366 224 384 214 406 214C414 214 420 215 426 217V262C418 259 410 258 400 258C376 258 356 274 356 310V384H312V216Z" fill="#9999FF"/>
+                </svg>
+                <div class="skill-text-content">
+                    <div class="skill-header">
+                        <h3>Adobe Premiere Pro</h3>
+                    </div>
+                    <p class="skill-desc">Video Editing, Speed Ramping, Audio Separation, Color Grading.</p>
+                </div>
+            </div>
+
+            <!-- After Effects Card -->
+            <div class="skill-item">
+                <svg class="app-logo" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="512" height="512" rx="100" fill="#00005B"/>
+                    <path d="M110 384L182 128H234L306 384H258L242 320H174L158 384H110ZM184 278H232L208 178L184 278Z" fill="#9999FF"/>
+                    <path d="M320 280C320 236 352 212 396 212C440 212 468 240 464 286H364C366 320 384 336 408 336C426 336 442 326 448 310H490C480 354 448 384 404 384C354 384 320 348 320 280ZM422 258C420 240 408 230 394 230C378 230 366 242 364 258H422Z" fill="#9999FF"/>
+                </svg>
+                <div class="skill-text-content">
+                    <div class="skill-header">
+                        <h3>Adobe After Effects</h3>
+                    </div>
+                    <p class="skill-desc">Motion Graphics, Title Animation, Visual Effects & Keyframing.</p>
+                </div>
+            </div>
+
+            <!-- CorelDRAW Card -->
+            <div class="skill-item">
+                <svg class="app-logo" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="512" height="512" rx="100" fill="#1C1C1E"/>
+                    <path d="M256 96C176 96 112 160 112 240C112 320 176 384 256 384C336 384 400 320 400 240C400 160 336 96 256 96ZM256 352C194 352 144 302 144 240C144 178 194 128 256 128C318 128 368 178 368 240C368 302 318 352 256 352Z" fill="#58A6FF"/>
+                    <circle cx="256" cy="240" r="60" fill="#00C853"/>
+                </svg>
+                <div class="skill-text-content">
+                    <div class="skill-header">
+                        <h3>CorelDRAW</h3>
+                    </div>
+                    <p class="skill-desc">Vector Graphic Design, Apparel Layout, Logo & Print Design.</p>
+                </div>
+            </div>
+
+            <!-- CapCut PC Card -->
+            <div class="skill-item">
+                <svg class="app-logo" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="512" height="512" rx="100" fill="#000000"/>
+                    <path d="M140 160L256 276L372 160H140Z" fill="#FFFFFF"/>
+                    <path d="M140 352L256 236L372 352H140Z" fill="#FFFFFF"/>
+                </svg>
+                <div class="skill-text-content">
+                    <div class="skill-header">
+                        <h3>CapCut PC</h3>
+                    </div>
+                    <p class="skill-desc">Quick Short Editing & Social Media Video Production.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Pendidikan & Pengalaman -->
+    <section class="timeline-section" id="experience">
+        <div class="sub-tag" style="justify-content: center;">Riwayat Pendidikan & Pengalaman</div>
+        <h2 style="font-size: 2.2rem; font-weight: 800;">Academic & Experience</h2>
+
+        <div class="timeline">
+            <!-- Item 1: Pendidikan AMIKOM -->
+            <div class="timeline-item">
+                <div class="timeline-icon">✦</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Universitas AMIKOM Yogyakarta</div>
+                    <div class="timeline-date">D3 Teknik Informatika</div>
+                    <p class="timeline-desc">Fokus pada pengembangan multimedia, editing video, motion graphics, dan komunikasi visual.</p>
+                </div>
+            </div>
+
+            <!-- Item 2: Magang PT. Julang Marching Pratama -->
+            <div class="timeline-item">
+                <div class="timeline-icon">✦</div>
+                <div class="timeline-content">
+                    <div class="timeline-title">Magang PT. Julang Marching Pratama - Berbah, Sleman</div>
+                    <div class="timeline-date">Multimedia & Content Creator Intern</div>
+                    <ul class="timeline-list">
+                        <li>Memproduksi video <strong>Company Profile</strong> (skrip, shooting, hingga editing akhir).</li>
+                        <li>Mengelola & merancang konten harian media sosial (Instagram & TikTok).</li>
+                        <li>Fotografi produk alat-alat marching band untuk katalog & materi promosi.</li>
+                        <li>Tim dokumentasi visual lapangan untuk event <strong>PORDA DIY XVII</strong> & <strong>Piala Raja Hamengkubuwono X Marching Band</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio-section" id="portfolio">
+        <div class="sub-tag">Project Showcase</div>
+        <h2 style="font-size: 2.2rem; font-weight: 800;">Portofolio Pilihan</h2>
+
+        <div class="portfolio-grid">
+
+            <!-- Card 1: YouTube -->
+            <div class="portfolio-card-v2">
+                <div class="thumbnail-wrapper">
+                    <span class="badge-category">Company Profile</span>
+                    <a href="https://www.youtube.com/watch?v=WUMnitZFGts" target="_blank" rel="noopener noreferrer">
+                        <img src="https://img.youtube.com/vi/WUMnitZFGts/hqdefault.jpg" alt="Video Company Profile - PT. Julang Marching Pratama" class="thumbnail-img">
+                    </a>
+                </div>
+                <div class="portfolio-body">
+                    <h3>Video Company Profile – PT. Julang Marching Pratama</h3>
+                    <p>Proyek profil perusahaan yang mengulas fasilitas manufaktur instrumen marching band dengan sentuhan Motion Graphics dan Color Grading profesional.</p>
+                    <div class="portfolio-actions">
+                        <a href="https://www.youtube.com/watch?v=WUMnitZFGts" target="_blank" rel="noopener noreferrer" class="btn-link-yt">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                            Tonton di YouTube
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Event Highlight -->
+            <div class="portfolio-card-v2">
+                <div class="thumbnail-wrapper">
+                    <span class="badge-category">Event Highlight</span>
+                    <a href="https://drive.google.com/drive/folders/1GZ7Db7DcOsOiorMffRk-d_Dj657rnRE0?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                        <img src="thumb-event-porda.jpg" alt="Dokumentasi Visual PORDA DIY XVII & Piala Raja" class="thumbnail-img">
+                    </a>
+                </div>
+                <div class="portfolio-body">
+                    <h3>Dokumentasi Visual PORDA DIY XVII & Piala Raja Hamengkubuwono X Marching Band</h3>
+                    <p>Highlight rekaman acara liputan marching band dengan ritme editing cepat, transisi dinamis, dan pemisahan audio yang jernih.</p>
+                    <div class="portfolio-actions">
+                        <a href="https://drive.google.com/drive/folders/1GZ7Db7DcOsOiorMffRk-d_Dj657rnRE0?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-link-drive">
+                            📁 Lihat di Google Drive
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Apparel Design -->
+            <div class="portfolio-card-v2">
+                <div class="thumbnail-wrapper">
+                    <span class="badge-category">Apparel Design</span>
+                    <a href="https://drive.google.com/drive/folders/1FQfxPaIGKlnLW74YIzgCdvVoE3U7MrUW?usp=drive_link" target="_blank" rel="noopener noreferrer">
+                        <img src="thumb-apparel-design.jpg" alt="Koleksi Desain Apparel & Etc." class="thumbnail-img">
+                    </a>
+                </div>
+                <div class="portfolio-body">
+                    <h3>Koleksi Desain Apparel & Etc.</h3>
+                    <p>Desain vektor motif T-Shirt, layout sablon, dan materi promosi visual produk menggunakan CorelDRAW.</p>
+                    <div class="portfolio-actions">
+                        <a href="https://drive.google.com/drive/folders/1FQfxPaIGKlnLW74YIzgCdvVoE3U7MrUW?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-link-drive">
+                            🔗 Preview Design
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div>
+                <h3 style="font-weight: 800; font-size: 1.3rem; margin-bottom: 10px;" class="gradient-text">Fitrah Erfa R</h3>
+                <p>Menciptakan karya visual yang berkualitas dan presisi untuk kebutuhan bisnis dan dokumentasi.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigasi</h4>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#portfolio">Projects</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Keahlian</h4>
+                <ul>
+                    <li>Video Editing</li>
+                    <li>Motion Graphics</li>
+                    <li>Event Documentation</li>
+                    <li>Graphic Design</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Fitrah Erfa Ramadhani. All Rights Reserved.</p>
+            <p>Sleman, D.I. Yogyakarta, Indonesia</p>
+        </div>
+    </footer>
+
+</body>
+</html>
